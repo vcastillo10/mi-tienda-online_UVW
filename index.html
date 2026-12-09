@@ -21,8 +21,8 @@
    ===================================================================== */
 :root{
   --blanco:#FFFFFF;
-  --fondo:#FAF8FD;
-  --fondo-2:#F3EEFA;
+  --fondo:#F3ECFA;   /* NAVIDAD: lila muy tenue para el fondo de la página */
+  --fondo-2:#EADFF6;
   --morado:#6A2C9E;
   --morado-osc:#4E1F78;
   --morado-suave:#EFE6F8;
@@ -35,7 +35,7 @@
   --naranja:#F28C1C;
   --naranja-osc:#A85600;
   --naranja-suave:#FFF1E0;
-  --gris:#6B7280;
+  --gris:#5B6070;   /* un poco más oscuro para buen contraste sobre el fondo lila */
   --gris-claro:#E7E4EE;
   --texto:#1F2340;
   --radio:18px;
@@ -139,7 +139,7 @@ main section.vista.activa{display:block}
 /* =====================================================================
    6. PORTADA (INICIO)
    ===================================================================== */
-.portada{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% -10%,var(--fucsia-suave),transparent 60%),radial-gradient(900px 500px at -10% 110%,var(--morado-suave),transparent 60%),var(--blanco);padding:70px 0 80px}
+.portada{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% -10%,var(--fucsia-suave),transparent 60%),radial-gradient(900px 500px at -10% 110%,var(--morado-suave),transparent 60%),var(--fondo);padding:70px 0 80px}
 .portada .contenedor{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .portada h1{font-size:clamp(2.1rem,5vw,3.6rem);margin-bottom:.35em}
 .portada h1 .resalte{background:var(--degradado);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -420,6 +420,19 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .btn-nieve{position:fixed;left:20px;bottom:20px;z-index:150;border:0;border-radius:999px;padding:10px 16px;background:#fff;color:var(--azul);font-weight:800;box-shadow:var(--sombra-2);display:inline-flex;align-items:center;gap:6px;transition:transform .2s}
 .btn-nieve:hover{transform:translateY(-2px)}
 @media (max-width:520px){.btn-nieve{left:14px;bottom:14px;padding:9px 13px;font-size:.85rem}}
+
+/* =====================================================================
+   NAVIDAD: SANTA EN TRINEO (una vez por visita)
+   ===================================================================== */
+#santa{position:fixed;top:0;left:0;width:290px;z-index:130;pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 10px rgba(22,35,74,.25))}
+@media (max-width:600px){#santa{width:190px}}
+/* Patas de los renos: giran desde la cadera, en contrapaso, como galopando */
+#santa .pata{transform-box:fill-box;transform-origin:50% 0;animation:galope .42s ease-in-out infinite alternate}
+#santa .pata.b{animation-direction:alternate-reverse}
+@keyframes galope{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.destello{position:fixed;z-index:129;pointer-events:none;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#FFE08A 40%,rgba(242,140,28,0) 70%);animation:destello 1.3s ease-out forwards}
+.destello.estrella{background:none;width:auto;height:auto;color:#FFC233;font-size:13px;line-height:1;text-shadow:0 0 6px #FFE9A8}
+@keyframes destello{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(26px) scale(.2)}}
 </style>
 </head>
 
@@ -896,6 +909,8 @@ const CLAVE_CARRITO = "vilmiwendy_carrito_v1"; // clave en localStorage
 const LIMITE_POCAS = 3;                          // "Últimas unidades" si existencias entre 1 y 3
 const TIEMPO_ESPERA_MS = 20000;                  // tiempo máximo de espera del catálogo
 
+
+
 /* =====================================================================
    ESTADO DE LA APLICACIÓN
    ===================================================================== */
@@ -1142,10 +1157,15 @@ async function cargarCatalogo() {
   $("#conteoResultados").textContent = "Cargando productos…";
   $("#listaCarrito").innerHTML = htmlEsqueletos(1);
 
-  const control = new AbortController();
-  const temporizador = setTimeout(() => control.abort(), TIEMPO_ESPERA_MS);
+  // Tiempo máximo de espera con Promise.race (sin AbortController: algunas vistas
+  // previas reenvían fetch con postMessage y no pueden copiar el "signal", lo que
+  // provocaba el error DataCloneError).
+  let temporizador;
+  const limite = new Promise((_, rechazar) => {
+    temporizador = setTimeout(() => rechazar(new Error("Tiempo de espera agotado")), TIEMPO_ESPERA_MS);
+  });
   try {
-    const resp = await fetch(URL_API + "?accion=catalogo", { signal: control.signal });
+    const resp = await Promise.race([fetch(URL_API + "?accion=catalogo"), limite]);
     if (!resp.ok) throw new Error("HTTP " + resp.status);
     const datos = await resp.json();
     if (!datos || datos.ok !== true || !Array.isArray(datos.productos)) {
@@ -1797,6 +1817,116 @@ function iniciar() {
 document.addEventListener("DOMContentLoaded", iniciar);
 
 /* =====================================================================
+   NAVIDAD: SANTA EN TRINEO CON 3 RENOS Y ESTELA DE LUZ
+   - Entra por la esquina superior derecha y sale por la superior izquierda.
+   - Los renos mueven las patas como si galoparan (animación CSS .pata).
+   - Deja una estela de destellos dorados detrás del trineo.
+   - Solo UNA vez por visita (se recuerda en sessionStorage).
+   - No bloquea clics y se omite si el sistema pide "reducir movimiento".
+   ===================================================================== */
+(function santaEnTrineo() {
+  const CLAVE_SANTA = "vilmiwendy_santa_visto";
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try { if (sessionStorage.getItem(CLAVE_SANTA)) return; sessionStorage.setItem(CLAVE_SANTA, "1"); } catch (e) {}
+
+  /** Dibuja un reno mirando a la izquierda. dx = posición horizontal; nariz = color de la nariz. */
+  function reno(dx, cuerpo, oscuro, nariz, collar, retraso) {
+    // Cada pata gira desde la cadera; "a" y "b" se mueven en contrapaso
+    const pata = (x, y, clase) =>
+      `<path class="pata ${clase}" style="animation-delay:${retraso}s" d="M${x} ${y} l0 14 l-3 12" stroke="${oscuro}" stroke-width="5" fill="none"/>`;
+    return `
+    <g transform="translate(${dx} 0)">
+      ${pata(44, 76, "b")}${pata(82, 74, "a")}
+      <path d="M22 34 l-10 -16 M22 34 l-2 -22 M16 24 l-9 -2 M30 32 l6 -18 M30 32 l13 -13 M34 23 l9 -1" stroke="${oscuro}" stroke-width="3.5" fill="none"/>
+      <ellipse cx="64" cy="66" rx="34" ry="16" fill="${cuerpo}"/>
+      <path d="M40 60 Q32 46 28 40" stroke="${cuerpo}" stroke-width="12" fill="none"/>
+      <ellipse cx="24" cy="38" rx="13" ry="9.5" fill="${cuerpo}"/>
+      <circle cx="11" cy="40" r="${nariz === "#E0263C" ? 5.5 : 4}" fill="${nariz}"/>
+      ${nariz === "#E0263C" ? '<circle cx="10" cy="38.5" r="1.8" fill="#fff" opacity=".75"/>' : ""}
+      <circle cx="23" cy="34" r="2" fill="#16234A"/>
+      <path d="M96 60 q12 -8 9 4" stroke="${cuerpo}" stroke-width="6" fill="none"/>
+      <path d="M34 54 Q46 70 60 64" stroke="${collar}" stroke-width="5" fill="none"/>
+      <circle cx="47" cy="66" r="3.2" fill="#FFD34D"/>
+      ${pata(50, 78, "a")}${pata(88, 76, "b")}
+    </g>`;
+  }
+
+  // Dibujo original en SVG: 3 renos + Santa en su trineo
+  const svgSanta = `
+  <svg id="santa" viewBox="0 0 520 160" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M42 62 Q120 80 210 72 Q300 64 384 86" stroke="#A85600" stroke-width="2.5" fill="none"/>
+      ${reno(0,   "#9B6235", "#6B4020", "#E0263C", "#D81B7A", 0)}
+      ${reno(108, "#8A552C", "#5E381C", "#3B2416", "#1FA968", 0.12)}
+      ${reno(216, "#9B6235", "#6B4020", "#3B2416", "#6A2C9E", 0.24)}
+      <!-- Saco de regalos -->
+      <path d="M452 82 q-12 -50 22 -56 q30 6 22 56 z" fill="#6A2C9E"/>
+      <path d="M464 28 q10 -8 20 0" stroke="#FFD34D" stroke-width="4" fill="none"/>
+      <rect x="442" y="52" width="22" height="20" rx="3" fill="#1FA968"/><rect x="451" y="52" width="4" height="20" fill="#FFD34D"/>
+      <!-- Santa -->
+      <path d="M392 84 q0 -42 30 -46 q28 4 28 46 z" fill="#E0263C"/>
+      <rect x="392" y="70" width="58" height="7" fill="#16234A"/><rect x="416" y="69" width="10" height="9" rx="2" fill="#FFD34D"/>
+      <circle cx="410" cy="30" r="13" fill="#F6C9A8"/>
+      <path d="M396 32 q14 32 30 0 q-4 20 -15 22 q-12 -2 -15 -22z" fill="#fff"/>
+      <path d="M396 23 q12 -26 30 -6 q8 10 -2 6 q-12 -6 -28 0z" fill="#E0263C"/>
+      <path d="M424 20 q16 -6 20 10" stroke="#E0263C" stroke-width="7" fill="none"/>
+      <circle cx="445" cy="34" r="5" fill="#fff"/>
+      <rect x="394" y="20" width="32" height="7" rx="3.5" fill="#fff"/>
+      <circle cx="405" cy="30" r="1.8" fill="#16234A"/>
+      <path d="M400 54 Q388 66 384 84" stroke="#E0263C" stroke-width="8" fill="none"/>
+      <circle cx="384" cy="85" r="5" fill="#16234A"/>
+      <!-- Trineo -->
+      <path d="M370 86 Q370 120 404 120 L494 120 Q512 120 512 94 L512 74 Q496 82 482 82 L382 82 Q372 82 370 86 Z" fill="#D81B7A"/>
+      <path d="M384 96 L500 96" stroke="#FFD34D" stroke-width="3"/>
+      <path d="M352 138 L494 138 Q516 138 514 118 M384 120 L380 138 M474 120 L478 138" stroke="#F2B233" stroke-width="5" fill="none"/>
+      <path d="M352 138 Q336 138 340 124" stroke="#F2B233" stroke-width="5" fill="none"/>
+    </g>
+  </svg>`;
+
+  function lanzar() {
+    document.body.insertAdjacentHTML("beforeend", svgSanta);
+    const santa = document.getElementById("santa");
+    const caja = santa.getBoundingClientRect();
+    const anchoSanta = caja.width || 280, altoSanta = caja.height || 86;
+    const duracion = window.innerWidth < 600 ? 7000 : 10000;  // milisegundos
+    const inicioX = window.innerWidth + 20, finX = -anchoSanta - 40;
+    const yIni = 60, yFin = 10;                                  // entra arriba a la derecha y sale arriba a la izquierda
+    let t0 = null, ultimoDestello = 0;
+
+    function paso(ahora) {
+      if (t0 === null) t0 = ahora;
+      const p = Math.min((ahora - t0) / duracion, 1);
+      const x = inicioX + (finX - inicioX) * p;
+      // Arco suave con un pequeño vaivén de vuelo
+      const y = yIni + (yFin - yIni) * p + Math.sin(p * Math.PI) * 40 + Math.sin(p * Math.PI * 6) * 5;
+      const giro = Math.sin(p * Math.PI * 6) * 2;
+      santa.style.transform = `translate(${x}px, ${y}px) rotate(${giro}deg)`;
+
+      // Estela de luz detrás del trineo (lado derecho, porque avanza hacia la izquierda)
+      if (ahora - ultimoDestello > 35) {
+        ultimoDestello = ahora;
+        const d = document.createElement("span");
+        const esEstrella = Math.random() < 0.35;
+        d.className = "destello" + (esEstrella ? " estrella" : "");
+        if (esEstrella) d.textContent = "✦";
+        d.style.left = (x + anchoSanta * (0.94 + Math.random() * 0.08)) + "px";
+        d.style.top = (y + altoSanta * (0.55 + Math.random() * 0.35)) + "px";
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 1400);
+      }
+
+      if (p < 1) requestAnimationFrame(paso);
+      else santa.remove();
+    }
+    requestAnimationFrame(paso);
+  }
+
+  // Aparece 1.5 s después de que carga la página
+  if (document.readyState === "complete") setTimeout(lanzar, 1500);
+  else window.addEventListener("load", () => setTimeout(lanzar, 1500));
+})();
+
+/* =====================================================================
    NAVIDAD: COPOS DE NIEVE INTERACTIVOS
    - Copos clásicos de 6 puntas en 3 tamaños, pocos, lentos y translúcidos.
    - Caen suavemente; el viento sigue al movimiento del mouse o del dedo.
@@ -1830,8 +1960,8 @@ document.addEventListener("DOMContentLoaded", iniciar);
     g.scale(dpr, dpr);
     g.translate(r + 3, r + 3);
     g.lineCap = "round";
-    // Trazo lila suave detrás y blanco encima, para que se vea sobre fondos claros y oscuros
-    [["rgba(106,44,158,.55)", Math.max(1.6, r / 4)], ["#FFFFFF", Math.max(1, r / 7)]].forEach(([color, grosor]) => {
+    // Azul muy suave: borde celeste y centro casi blanco, visible sobre el fondo blanco
+    [["#9CC4EC", Math.max(2, r / 3.5)], ["#E3F0FC", Math.max(1, r / 7)]].forEach(([color, grosor]) => {
       g.strokeStyle = color; g.lineWidth = grosor;
       for (let k = 0; k < 6; k++) {
         g.save();
@@ -1871,7 +2001,7 @@ document.addEventListener("DOMContentLoaded", iniciar);
       fase: Math.random() * Math.PI * 2,          // balanceo lateral
       giro: Math.random() * Math.PI,              // rotación inicial
       vGiro: (Math.random() - 0.5) * 0.008,       // giro muy suave
-      opacidad: 0.35 + Math.random() * 0.25       // translúcidos
+      opacidad: 0.6 + Math.random() * 0.3         // suaves pero visibles
     };
   }
 
