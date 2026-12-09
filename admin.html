@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6A2C9E">
+<title>Panel de administración · ÚTILES VILMI Y WENDY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   1. VARIABLES DE MARCA (las mismas de index.html)
+   ===================================================================== */
+:root{
+  --blanco:#FFFFFF;
+  --fondo:#FAF8FD;
+  --fondo-2:#F3EEFA;
+  --morado:#6A2C9E;
+  --morado-osc:#4E1F78;
+  --morado-suave:#EFE6F8;
+  --fucsia:#D81B7A;
+  --fucsia-suave:#FDE7F2;
+  --azul:#16234A;
+  --azul-2:#2B3A67;
+  --verde:#157F4E;
+  --verde-suave:#E3F6EC;
+  --naranja:#F28C1C;
+  --naranja-osc:#A85600;
+  --naranja-suave:#FFF1E0;
+  --rojo:#B42318;
+  --rojo-suave:#FDECEA;
+  --gris:#6B7280;
+  --gris-claro:#E7E4EE;
+  --texto:#1F2340;
+  --radio:18px;
+  --radio-sm:12px;
+  --sombra-1:0 2px 8px rgba(22,35,74,.06);
+  --sombra-2:0 10px 30px rgba(22,35,74,.10);
+  --sombra-3:0 20px 50px rgba(106,44,158,.18);
+  --degradado:linear-gradient(135deg,var(--morado) 0%,var(--fucsia) 100%);
+  --fuente-titulo:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --fuente:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ancho:1200px;
+}
+
+/* =====================================================================
+   2. BASE
+   ===================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--fuente);color:var(--texto);background:var(--fondo);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fuente-titulo);line-height:1.2;margin:0 0 .4em;color:var(--azul)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.contenedor{width:100%;max-width:var(--ancho);margin:0 auto;padding:0 16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+:focus-visible{outline:3px solid rgba(106,44,158,.45);outline-offset:2px}
+
+/* =====================================================================
+   3. BOTONES (mismo estilo que la tienda)
+   ===================================================================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font-weight:800;text-decoration:none;transition:transform .15s ease,box-shadow .2s ease,background .2s ease,opacity .2s;white-space:nowrap;line-height:1.2}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+.btn-primario{background:var(--degradado);color:#fff;box-shadow:0 8px 20px rgba(216,27,122,.28)}
+.btn-primario:hover{box-shadow:0 12px 26px rgba(216,27,122,.36)}
+.btn-secundario{background:#fff;color:var(--morado);border:2px solid var(--morado)}
+.btn-secundario:hover{background:var(--morado-suave)}
+.btn-claro{background:var(--fondo-2);color:var(--azul)}
+.btn-claro:hover{background:var(--morado-suave)}
+.btn-verde{background:var(--verde);color:#fff}
+.btn-naranja{background:var(--naranja-suave);color:var(--naranja-osc)}
+.btn-peligro{background:var(--rojo);color:#fff}
+.btn-peq{padding:8px 14px;font-size:.88rem}
+.btn-bloque{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.btn-icono{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:var(--fondo-2);color:var(--azul)}
+.btn-icono:hover{background:var(--morado-suave);color:var(--morado)}
+.btn-icono svg{width:20px;height:20px}
+
+/* =====================================================================
+   4. CAMPOS DE FORMULARIO
+   ===================================================================== */
+.campo{margin-bottom:14px}
+.campo label,.campo .rotulo{display:block;font-size:.82rem;font-weight:800;color:var(--azul-2);margin-bottom:5px}
+.campo input,.campo select,.campo textarea{width:100%;padding:11px 14px;border:1.5px solid var(--gris-claro);border-radius:var(--radio-sm);background:#fff;transition:border-color .2s,box-shadow .2s;font-size:1rem}
+.campo textarea{min-height:90px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--morado);box-shadow:0 0 0 4px rgba(106,44,158,.14)}
+.campo .ayuda{font-size:.78rem;color:var(--gris);margin-top:4px}
+.campo.con-error input,.campo.con-error select{border-color:var(--rojo)}
+.campo .msj-error{font-size:.8rem;color:var(--rojo);font-weight:700;margin-top:4px}
+.fila-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.obligatorio{color:var(--fucsia)}
+
+/* Interruptor (switch) accesible basado en checkbox */
+.interruptor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1.5px solid var(--gris-claro);border-radius:var(--radio-sm);background:#fff;cursor:pointer}
+.interruptor span b{display:block;color:var(--azul)}
+.interruptor span small{color:var(--gris);font-size:.78rem}
+.interruptor input{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:999px;background:var(--gris-claro);position:relative;flex-shrink:0;cursor:pointer;transition:background .2s;margin:0}
+.interruptor input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.interruptor input:checked{background:var(--verde)}
+.interruptor input:checked::after{transform:translateX(20px)}
+
+/* =====================================================================
+   5. PANTALLA DE ACCESO
+   ===================================================================== */
+.acceso{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(circle at 15% 10%,var(--fucsia-suave),transparent 45%),radial-gradient(circle at 90% 90%,var(--morado-suave),transparent 50%),var(--fondo)}
+.acceso-caja{width:100%;max-width:420px;background:#fff;border-radius:24px;box-shadow:var(--sombra-3);padding:30px 24px}
+.acceso-caja .logo{justify-content:center;margin-bottom:18px}
+.acceso-caja h1{font-size:1.4rem;text-align:center}
+.acceso-caja p.sub{text-align:center;color:var(--gris);margin:0 0 20px;font-size:.92rem}
+.clave-envoltura{position:relative}
+.clave-envoltura input{padding-right:52px}
+.clave-envoltura button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--azul-2)}
+.clave-envoltura button:hover{background:var(--fondo-2)}
+.clave-envoltura svg{width:20px;height:20px}
+.aviso{border-radius:var(--radio-sm);padding:10px 14px;font-weight:700;font-size:.9rem;margin-bottom:14px}
+.aviso-error{background:var(--rojo-suave);color:var(--rojo)}
+.aviso-info{background:var(--naranja-suave);color:var(--naranja-osc)}
+.acceso-pie{text-align:center;margin-top:16px;font-size:.88rem}
+.acceso-pie a{color:var(--morado);font-weight:800}
+
+/* =====================================================================
+   6. ENCABEZADO DEL PANEL
+   ===================================================================== */
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--azul);min-width:0}
+.logo-marca{width:44px;height:44px;border-radius:14px;background:var(--degradado);display:grid;place-items:center;color:#fff;font-family:var(--fuente-titulo);font-weight:700;font-size:1.05rem;box-shadow:0 6px 14px rgba(106,44,158,.3);flex-shrink:0}
+.logo-texto{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.logo-texto b{font-family:var(--fuente-titulo);font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-texto small{color:var(--gris);font-size:.75rem;font-weight:700}
+header.cabecera{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--gris-claro)}
+.cabecera .contenedor{display:flex;align-items:center;gap:10px;min-height:68px;padding-top:8px;padding-bottom:8px}
+.cabecera .logo{margin-right:auto}
+.saludo{font-size:.85rem;color:var(--gris);font-weight:700;white-space:nowrap}
+.acciones-cabecera{display:flex;gap:8px;align-items:center}
+
+/* =====================================================================
+   7. CONTENIDO DEL PANEL
+   ===================================================================== */
+main{padding:20px 0 100px}
+.titulo-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.titulo-panel h1{font-size:1.6rem;margin:0}
+.nota-recarga{display:flex;gap:10px;align-items:flex-start;background:var(--morado-suave);color:var(--morado-osc);border-radius:var(--radio-sm);padding:10px 14px;font-size:.9rem;font-weight:700;margin-bottom:18px}
+.nota-recarga svg{width:20px;height:20px;flex-shrink:0;margin-top:1px}
+
+/* Resumen (indicadores) */
+.resumen{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.indicador{background:#fff;border-radius:var(--radio);padding:14px 16px;box-shadow:var(--sombra-1);border:1px solid var(--gris-claro);border-top:4px solid var(--morado)}
+.indicador:nth-child(2){border-top-color:var(--verde)}
+.indicador:nth-child(3){border-top-color:var(--fucsia)}
+.indicador:nth-child(4){border-top-color:var(--naranja)}
+.indicador small{display:block;color:var(--gris);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.4px}
+.indicador b{font-family:var(--fuente-titulo);font-size:1.55rem;color:var(--azul);font-variant-numeric:tabular-nums}
+
+/* Buscador y filtros */
+.herramientas{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.buscador{position:relative;flex:1 1 260px}
+.buscador input{width:100%;padding:12px 14px 12px 42px;border:1.5px solid var(--gris-claro);border-radius:999px;background:#fff;font-size:1rem}
+.buscador input:focus{outline:none;border-color:var(--morado);box-shadow:0 0 0 4px rgba(106,44,158,.14)}
+.buscador svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--gris)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;max-width:100%}
+.chip{border:1.5px solid var(--gris-claro);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem;color:var(--azul-2);white-space:nowrap}
+.chip:hover{border-color:var(--morado);color:var(--morado)}
+.chip[aria-pressed="true"]{background:var(--morado);border-color:var(--morado);color:#fff}
+.chip .n{opacity:.75;font-weight:800;margin-left:4px}
+
+/* Listado de productos en tarjetas */
+.listado{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.producto{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra-1);border:1px solid var(--gris-claro);display:flex;flex-direction:column;overflow:hidden}
+.producto.agotado{border-color:#F5C2C0;background:linear-gradient(#fff,#fff) padding-box}
+.producto.oculto{opacity:.82}
+.producto-cuerpo{display:flex;gap:12px;padding:14px}
+.miniatura{width:84px;height:84px;border-radius:14px;flex-shrink:0;overflow:hidden;background:var(--fondo-2);position:relative}
+.miniatura img{width:100%;height:100%;object-fit:cover}
+.miniatura .inicial{width:100%;height:100%;display:grid;place-items:center;font-family:var(--fuente-titulo);font-weight:700;font-size:1.8rem;color:#fff;background:var(--degradado)}
+.miniatura .sello{position:absolute;inset:auto 0 0 0;background:rgba(180,35,24,.92);color:#fff;font-size:.68rem;font-weight:800;text-align:center;padding:2px 0;letter-spacing:.5px}
+.datos{min-width:0;flex:1}
+.datos .id{font-size:.75rem;font-weight:800;color:var(--gris);letter-spacing:.3px}
+.datos h3{font-size:1.02rem;margin:2px 0 4px;word-break:break-word}
+.datos .cat{font-size:.82rem;color:var(--azul-2);font-weight:700}
+.datos .precio{font-family:var(--fuente-titulo);font-weight:700;font-size:1.15rem;color:var(--morado-osc)}
+.etiquetas{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.etq{font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 9px}
+.etq-activo{background:var(--verde-suave);color:var(--verde)}
+.etq-oculto{background:var(--gris-claro);color:var(--azul-2)}
+.etq-destacado{background:var(--naranja-suave);color:var(--naranja-osc)}
+.etq-agotado{background:var(--rojo-suave);color:var(--rojo)}
+.etq-pocas{background:var(--fucsia-suave);color:var(--fucsia)}
+.stock{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px dashed var(--gris-claro);background:var(--fondo)}
+.stock .cant{font-weight:800;color:var(--azul)}
+.stock .cant b{font-family:var(--fuente-titulo);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.stock .cant.cero b{color:var(--rojo)}
+.stock .botones{display:flex;gap:6px}
+.producto-acciones{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 14px}
+.producto-acciones .btn{flex:1 1 auto}
+
+/* Estados vacío y carga */
+.estado{text-align:center;padding:40px 16px;color:var(--gris);background:#fff;border-radius:var(--radio);border:1.5px dashed var(--gris-claro)}
+.estado b{display:block;color:var(--azul);font-family:var(--fuente-titulo);font-size:1.15rem;margin-bottom:4px}
+.esqueleto{height:190px;border-radius:var(--radio);background:linear-gradient(90deg,#f1eef6 25%,#faf8fd 50%,#f1eef6 75%);background-size:200% 100%;animation:brillo 1.2s infinite}
+@keyframes brillo{to{background-position:-200% 0}}
+.girando{width:18px;height:18px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:girar .8s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+
+/* Botón flotante "Agregar" en celular */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:none;box-shadow:var(--sombra-3)}
+
+/* =====================================================================
+   8. VENTANAS MODALES PROPIAS (no se usa alert ni confirm)
+   ===================================================================== */
+.modal-fondo{position:fixed;inset:0;z-index:60;background:rgba(22,35,74,.55);display:flex;align-items:center;justify-content:center;padding:16px;animation:aparecer .2s ease both}
+.modal{background:#fff;border-radius:22px;width:100%;max-width:560px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;box-shadow:var(--sombra-3);animation:subir .25s ease both}
+.modal.chico{max-width:420px}
+.modal-cabecera{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid var(--gris-claro)}
+.modal-cabecera h2{margin:0;font-size:1.2rem}
+.modal{overflow:hidden}
+/* El formulario ocupa el alto disponible: el cuerpo se desplaza y el pie con "Guardar" queda siempre visible */
+.modal > form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+.modal-cuerpo{padding:18px;overflow-y:auto;min-height:0;flex:1 1 auto;-webkit-overflow-scrolling:touch}
+.modal-pie{flex-shrink:0}
+.modal-pie{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--gris-claro)}
+@keyframes aparecer{from{opacity:0}}
+@keyframes subir{from{opacity:0;transform:translateY(20px)}}
+
+/* Foto: vista previa y botones */
+.foto-zona{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.foto-previa{width:120px;height:120px;border-radius:16px;background:var(--fondo-2);border:2px dashed var(--gris-claro);display:grid;place-items:center;overflow:hidden;color:var(--gris);font-size:.8rem;text-align:center;flex-shrink:0}
+.foto-previa img{width:100%;height:100%;object-fit:cover}
+.foto-botones{display:flex;flex-direction:column;gap:8px;flex:1;min-width:170px}
+.foto-botones label.btn{cursor:pointer}
+.foto-botones input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* Cantidad con botones − / + */
+.contador{display:flex;align-items:center;gap:10px;justify-content:center;margin:8px 0 4px}
+.contador input{width:110px;text-align:center;font-size:1.5rem;font-family:var(--fuente-titulo);font-weight:700;padding:8px;border:1.5px solid var(--gris-claro);border-radius:var(--radio-sm)}
+.contador button{width:48px;height:48px;border-radius:50%;border:0;background:var(--fondo-2);font-size:1.5rem;font-weight:800;color:var(--morado)}
+.texto-centro{text-align:center}
+.advertencia{background:var(--rojo-suave);color:var(--rojo);border-radius:var(--radio-sm);padding:10px 14px;font-weight:700;font-size:.9rem;margin:12px 0}
+.sugerencia{background:var(--naranja-suave);color:var(--naranja-osc);border-radius:var(--radio-sm);padding:10px 14px;font-size:.9rem;margin:12px 0}
+
+/* =====================================================================
+   9. NOTIFICACIONES (toast)
+   ===================================================================== */
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:80;display:flex;flex-direction:column;gap:8px;width:min(92vw,440px);pointer-events:none}
+.toast{background:var(--azul);color:#fff;padding:12px 16px;border-radius:14px;box-shadow:var(--sombra-2);font-weight:700;display:flex;gap:10px;align-items:flex-start;animation:toastIn .3s ease both;pointer-events:auto}
+.toast.exito{background:var(--verde)}
+.toast.error{background:var(--rojo)}
+.toast svg{width:20px;height:20px;flex-shrink:0;margin-top:1px}
+.toast.saliendo{animation:toastOut .3s ease both}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(12px)}}
+
+/* =====================================================================
+   10. RESPONSIVE
+   ===================================================================== */
+@media (max-width:900px){
+  .resumen{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .saludo,.ocultar-movil{display:none}
+  .titulo-panel h1{font-size:1.3rem}
+  .titulo-panel .btn-agregar-sup{display:none}
+  .fab{display:inline-flex}
+  .toasts{bottom:calc(84px + env(safe-area-inset-bottom))} /* por encima del botón flotante */
+  .listado{grid-template-columns:1fr}
+  .indicador b{font-size:1.25rem}
+  .fila-2{grid-template-columns:1fr}
+  .modal-fondo{align-items:flex-end;padding:0}
+  .modal{max-width:none;border-radius:22px 22px 0 0;max-height:94vh;max-height:94dvh}
+  .modal-pie .btn{flex:1}
+  .logo-texto small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     PANTALLA DE ACCESO (inicio de sesión)
+     ===================================================================== -->
+<section class="acceso" id="vistaAcceso" aria-labelledby="tituloAcceso">
+  <div class="acceso-caja">
+    <div class="logo">
+      <span class="logo-marca" aria-hidden="true">VW</span>
+      <span class="logo-texto"><b>ÚTILES VILMI Y WENDY</b><small>Panel de administración</small></span>
+    </div>
+    <h1 id="tituloAcceso">Iniciar sesión</h1>
+    <p class="sub">Ingrese sus credenciales de administrador.</p>
+
+    <!-- Aviso de sesión vencida o de error de acceso -->
+    <div id="avisoAcceso" class="aviso" role="alert" hidden></div>
+
+    <form id="formAcceso" novalidate>
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      </div>
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <div class="clave-envoltura">
+          <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+          <button type="button" id="btnVerClave" aria-label="Mostrar contraseña" aria-pressed="false">
+            <svg id="icoOjo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primario btn-bloque" id="btnEntrar">Entrar</button>
+    </form>
+    <p class="acceso-pie"><a href="index.html">← Ver tienda</a></p>
+  </div>
+</section>
+
+<!-- =====================================================================
+     PANEL (visible solo con sesión iniciada)
+     ===================================================================== -->
+<div id="vistaPanel" hidden>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="index.html" aria-label="Ver tienda">
+        <span class="logo-marca" aria-hidden="true">VW</span>
+        <span class="logo-texto"><b>ÚTILES VILMI Y WENDY</b><small>Panel de administración</small></span>
+      </a>
+      <span class="saludo" id="saludo"></span>
+      <div class="acciones-cabecera">
+        <a class="btn btn-claro btn-peq" href="index.html" target="_blank" rel="noopener" title="Abrir la tienda en otra pestaña">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+          <span class="ocultar-movil">Ver tienda</span>
+        </a>
+        <button class="btn btn-secundario btn-peq" id="btnSalir" type="button" title="Cerrar sesión">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span class="ocultar-movil">Cerrar sesión</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div class="titulo-panel">
+      <h1>Inventario de productos</h1>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-claro btn-peq" id="btnRecargar" type="button" title="Volver a cargar el listado">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+          Actualizar
+        </button>
+        <button class="btn btn-primario btn-peq btn-agregar-sup" id="btnAgregar" type="button">+ Agregar producto</button>
+      </div>
+    </div>
+
+    <!-- Recordatorio pedido en el prompt -->
+    <p class="nota-recarga">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      Los cambios que haga aquí se ven en la tienda al recargar la página de la tienda.
+    </p>
+
+    <!-- Resumen del inventario -->
+    <section class="resumen" aria-label="Resumen del inventario">
+      <div class="indicador"><small>Total de productos</small><b id="kTotal">–</b></div>
+      <div class="indicador"><small>Activos</small><b id="kActivos">–</b></div>
+      <div class="indicador"><small>Agotados</small><b id="kAgotados">–</b></div>
+      <div class="indicador"><small>Valor del inventario</small><b id="kValor">–</b></div>
+    </section>
+
+    <!-- Buscador y filtros -->
+    <div class="herramientas">
+      <label class="buscador">
+        <span class="sr-only">Buscar producto</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="buscar" placeholder="Buscar por nombre, ID o categoría…" autocomplete="off">
+      </label>
+      <div class="chips" role="group" aria-label="Filtrar productos" id="filtros">
+        <button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todos<span class="n" data-n="todos"></span></button>
+        <button class="chip" type="button" data-filtro="activos" aria-pressed="false">Activos<span class="n" data-n="activos"></span></button>
+        <button class="chip" type="button" data-filtro="ocultos" aria-pressed="false">Ocultos<span class="n" data-n="ocultos"></span></button>
+        <button class="chip" type="button" data-filtro="agotados" aria-pressed="false">Agotados<span class="n" data-n="agotados"></span></button>
+        <button class="chip" type="button" data-filtro="pocas" aria-pressed="false">Últimas unidades<span class="n" data-n="pocas"></span></button>
+      </div>
+    </div>
+
+    <!-- Aquí se dibujan las tarjetas de productos -->
+    <section id="listado" class="listado" aria-live="polite" aria-busy="true"></section>
+  </main>
+
+  <!-- Botón flotante para agregar (solo celular) -->
+  <button class="btn btn-primario fab" id="btnAgregarFab" type="button" aria-label="Agregar producto">+ Agregar</button>
+</div>
+
+<!-- =====================================================================
+     MODAL: AGREGAR / EDITAR PRODUCTO
+     ===================================================================== -->
+<div class="modal-fondo" id="modalProducto" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModalProducto">
+    <div class="modal-cabecera">
+      <h2 id="tituloModalProducto">Agregar producto</h2>
+      <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="formProducto" novalidate>
+      <div class="modal-cuerpo">
+        <!-- Foto -->
+        <div class="campo">
+          <span class="rotulo">Foto <span class="obligatorio" id="fotoObligatoria">*</span></span>
+          <div class="foto-zona">
+            <div class="foto-previa" id="fotoPrevia">Sin foto</div>
+            <div class="foto-botones">
+              <!-- capture="environment" abre directamente la cámara trasera en el celular -->
+              <label class="btn btn-secundario btn-peq">
+                📷 Tomar foto
+                <input type="file" id="fotoCamara" accept="image/*" capture="environment">
+              </label>
+              <label class="btn btn-claro btn-peq">
+                🖼️ Elegir imagen
+                <input type="file" id="fotoGaleria" accept="image/*">
+              </label>
+              <span class="ayuda" id="fotoAyuda">Se reduce a 1200 px y se convierte a JPEG antes de enviarla.</span>
+            </div>
+          </div>
+          <div class="msj-error" id="errFoto" hidden></div>
+        </div>
+
+        <div class="campo" id="cNombre">
+          <label for="pNombre">Nombre <span class="obligatorio">*</span></label>
+          <input id="pNombre" type="text" maxlength="200" required>
+          <div class="msj-error" hidden></div>
+        </div>
+
+        <!-- Categoría: lista con las existentes + opción para escribir una nueva -->
+        <div class="campo">
+          <label for="pCategoria">Categoría</label>
+          <select id="pCategoria"></select>
+          <input id="pCategoriaNueva" type="text" maxlength="80" placeholder="Escriba la nueva categoría" style="margin-top:8px" hidden>
+        </div>
+
+        <div class="campo">
+          <label for="pDescripcion">Descripción</label>
+          <textarea id="pDescripcion" maxlength="5000"></textarea>
+        </div>
+
+        <div class="fila-2">
+          <div class="campo" id="cPrecio">
+            <label for="pPrecio">Precio (L) <span class="obligatorio">*</span></label>
+            <input id="pPrecio" type="number" inputmode="decimal" min="0.01" step="0.01" required>
+            <div class="msj-error" hidden></div>
+          </div>
+          <div class="campo" id="cExistencias">
+            <label for="pExistencias">Existencias <span class="obligatorio">*</span></label>
+            <input id="pExistencias" type="number" inputmode="numeric" min="0" step="1" required>
+            <div class="msj-error" hidden></div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="interruptor">
+            <span><b>Destacado</b><small>Aparece en la sección de destacados de la tienda.</small></span>
+            <input type="checkbox" id="pDestacado">
+          </label>
+        </div>
+        <div class="campo">
+          <label class="interruptor">
+            <span><b>Activo</b><small>Si está apagado, el producto queda oculto en la tienda.</small></span>
+            <input type="checkbox" id="pActivo" checked>
+          </label>
+        </div>
+      </div>
+      <div class="modal-pie">
+        <button class="btn btn-claro" type="button" data-cerrar>Cancelar</button>
+        <button class="btn btn-primario" type="submit" id="btnGuardar">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- =====================================================================
+     MODAL: REGISTRAR VENTA / REPONER
+     ===================================================================== -->
+<div class="modal-fondo" id="modalStock" hidden>
+  <div class="modal chico" role="dialog" aria-modal="true" aria-labelledby="tituloStock">
+    <div class="modal-cabecera">
+      <h2 id="tituloStock">Registrar venta</h2>
+      <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="formStock" novalidate>
+      <div class="modal-cuerpo">
+        <p class="texto-centro" id="stockProducto"></p>
+        <label for="stockCantidad" class="sr-only">Cantidad</label>
+        <div class="contador">
+          <button type="button" id="stockMenos" aria-label="Restar uno">−</button>
+          <input type="number" id="stockCantidad" inputmode="numeric" min="1" step="1" value="1">
+          <button type="button" id="stockMas" aria-label="Sumar uno">+</button>
+        </div>
+        <p class="texto-centro" style="color:var(--gris);font-size:.9rem" id="stockResultado"></p>
+        <div class="advertencia" id="stockError" hidden></div>
+      </div>
+      <div class="modal-pie">
+        <button class="btn btn-claro" type="button" data-cerrar>Cancelar</button>
+        <button class="btn btn-primario" type="submit" id="btnStock">Confirmar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- =====================================================================
+     MODAL: CONFIRMAR ELIMINACIÓN
+     ===================================================================== -->
+<div class="modal-fondo" id="modalEliminar" hidden>
+  <div class="modal chico" role="alertdialog" aria-modal="true" aria-labelledby="tituloEliminar" aria-describedby="textoEliminar">
+    <div class="modal-cabecera">
+      <h2 id="tituloEliminar">Eliminar producto</h2>
+      <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-cuerpo">
+      <p id="textoEliminar">¿Seguro que desea eliminar <b id="nombreEliminar"></b>?</p>
+      <div class="advertencia">Esta acción no se puede deshacer: se borra la fila del inventario y su foto.</div>
+      <div class="sugerencia" id="sugerenciaOcultar">💡 Si solo quiere que deje de verse en la tienda, puede <b>ocultarlo</b> (Activo = No) y conservar sus datos.</div>
+    </div>
+    <div class="modal-pie">
+      <button class="btn btn-claro" type="button" data-cerrar>Cancelar</button>
+      <button class="btn btn-naranja" type="button" id="btnOcultarEnLugar">Ocultar en su lugar</button>
+      <button class="btn btn-peligro" type="button" id="btnConfirmarEliminar">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Contenedor de notificaciones -->
+<div class="toasts" id="toasts" aria-live="assertive"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN
+   Solo la URL pública de la aplicación web. Aquí NUNCA se escriben
+   usuarios ni contraseñas: se validan en el backend (hoja Usuarios).
+   ===================================================================== */
+const URL_API = "https://script.google.com/macros/s/AKfycbwGMamMuKnMixn1u1mTxHHjlM7sTJSxx4KFOl3HKvfFxqRIs-98xxBKDQK2isD34OZS/exec";
+
+const CLAVE_TOKEN = "vw_admin_token";       // clave en sessionStorage
+const CLAVE_NOMBRE = "vw_admin_nombre";
+const MAX_LADO_FOTO = 1200;                  // px máximos por lado
+const CALIDAD_JPEG = 0.8;
+const POCAS_UNIDADES = 3;                    // "Últimas unidades" = de 1 a 3
+const ESPERA_MAX_MS = 90000;                 // 90 s (subir fotos a Drive puede tardar)
+
+/* =====================================================================
+   ESTADO DE LA APLICACIÓN
+   ===================================================================== */
+const estado = {
+  productos: [],         // lo que devuelve "listar"
+  filtro: "todos",
+  texto: "",
+  editandoId: null,      // null = crear; "P0001" = editar
+  foto: null,            // {base64, mimeType, nombreArchivo} lista para enviar
+  stock: null,           // {producto, modo:"venta"|"reponer"}
+  eliminar: null,        // producto a eliminar
+  ocupado: false         // evita envíos dobles
+};
+
+/* Atajos */
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+/* =====================================================================
+   UTILIDADES
+   ===================================================================== */
+
+// Escapa texto para insertarlo en HTML sin riesgo de inyección
+function esc(t) {
+  return String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// Formato de moneda hondureña: L 1,234.50
+const fmtL = new Intl.NumberFormat("es-HN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function lempiras(n) { return "L " + fmtL.format(Number(n) || 0); }
+
+// URL pública de la foto en Drive (misma fórmula que usa la tienda)
+function urlImagen(fotoId) { return "https://lh3.googleusercontent.com/d/" + encodeURIComponent(fotoId); }
+
+// sessionStorage protegido (algunos navegadores en modo privado lo bloquean)
+const sesion = {
+  leer(clave) { try { return sessionStorage.getItem(clave); } catch (e) { return null; } },
+  guardar(clave, valor) { try { sessionStorage.setItem(clave, valor); } catch (e) { /* sin almacenamiento: la sesión dura mientras la página esté abierta */ } },
+  borrar() { try { sessionStorage.removeItem(CLAVE_TOKEN); sessionStorage.removeItem(CLAVE_NOMBRE); } catch (e) {} }
+};
+let tokenEnMemoria = null; // respaldo si sessionStorage no está disponible
+function obtenerToken() { return sesion.leer(CLAVE_TOKEN) || tokenEnMemoria; }
+
+/* =====================================================================
+   NOTIFICACIONES (toast)
+   ===================================================================== */
+function toast(mensaje, tipo = "info", duracion = 4500) {
+  const iconos = {
+    exito: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+    error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>'
+  };
+  const el = document.createElement("div");
+  el.className = "toast " + tipo;
+  el.setAttribute("role", tipo === "error" ? "alert" : "status");
+  el.innerHTML = (iconos[tipo] || iconos.info) + "<span>" + esc(mensaje) + "</span>";
+  $("#toasts").appendChild(el);
+  setTimeout(() => {
+    el.classList.add("saliendo");
+    setTimeout(() => el.remove(), 300);
+  }, tipo === "error" ? Math.max(duracion, 7000) : duracion);
+}
+
+/* =====================================================================
+   COMUNICACIÓN CON EL BACKEND
+   Todas las escrituras: POST con Content-Type text/plain (evita el
+   "preflight" de CORS que Apps Script no admite) y el JSON en el cuerpo.
+   ===================================================================== */
+class ErrorSesion extends Error {}
+
+async function api(datos) {
+  const control = new AbortController();
+  const temporizador = setTimeout(() => control.abort(), ESPERA_MAX_MS);
+  let resp;
+  try {
+    resp = await fetch(URL_API, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(datos),
+      redirect: "follow",
+      signal: control.signal
+    });
+  } catch (err) {
+    if (err.name === "AbortError") throw new Error("El servidor tardó demasiado en responder. Revise su conexión e intente de nuevo.");
+    // "Failed to fetch": sin internet o la aplicación web no es pública
+    throw new Error("No se pudo conectar con el servidor. Revise su conexión a internet o que la aplicación web esté publicada con acceso para «Cualquier persona».");
+  } finally {
+    clearTimeout(temporizador);
+  }
+
+  // Apps Script siempre responde JSON; si llega HTML suele ser una página de
+  // inicio de sesión de Google (implementación sin acceso público) o un error.
+  const texto = await resp.text();
+  let json;
+  try {
+    json = JSON.parse(texto);
+  } catch (e) {
+    console.error("Respuesta no JSON del servidor:", texto.slice(0, 500));
+    throw new Error("El servidor respondió algo inesperado. Verifique que la implementación de Apps Script esté actualizada (Nueva versión) y con acceso «Cualquier persona».");
+  }
+
+  if (!json.ok) {
+    const msj = json.error || "Ocurrió un error desconocido.";
+    if (/sesi[oó]n vencida/i.test(msj)) throw new ErrorSesion(msj);
+    throw new Error(msj);
+  }
+  return json;
+}
+
+// Envuelve una llamada: si la sesión venció, regresa a la pantalla de acceso
+async function llamar(datos) {
+  try {
+    return await api(Object.assign({ token: obtenerToken() }, datos));
+  } catch (err) {
+    if (err instanceof ErrorSesion) {
+      cerrarSesionLocal("Su sesión venció. Inicie sesión de nuevo.");
+    }
+    throw err;
+  }
+}
+
+/* =====================================================================
+   INICIO Y CIERRE DE SESIÓN
+   ===================================================================== */
+function mostrarAcceso(aviso, tipo = "info") {
+  cerrarTodasLasModales();
+  $("#vistaPanel").hidden = true;
+  $("#vistaAcceso").hidden = false;
+  const caja = $("#avisoAcceso");
+  if (aviso) {
+    caja.textContent = aviso;
+    caja.className = "aviso " + (tipo === "error" ? "aviso-error" : "aviso-info");
+    caja.hidden = false;
+  } else {
+    caja.hidden = true;
+  }
+  $("#contrasena").value = "";
+  setTimeout(() => $("#usuario").focus(), 50);
+}
+
+function mostrarPanel() {
+  $("#vistaAcceso").hidden = true;
+  $("#vistaPanel").hidden = false;
+  const nombre = sesion.leer(CLAVE_NOMBRE);
+  $("#saludo").textContent = nombre ? "Hola, " + nombre : "";
+  cargarProductos();
+}
+
+function cerrarSesionLocal(aviso) {
+  sesion.borrar();
+  tokenEnMemoria = null;
+  estado.productos = [];
+  mostrarAcceso(aviso, "info");
+}
+
+// Mostrar / ocultar contraseña
+$("#btnVerClave").addEventListener("click", () => {
+  const campo = $("#contrasena");
+  const visible = campo.type === "text";
+  campo.type = visible ? "password" : "text";
+  $("#btnVerClave").setAttribute("aria-pressed", String(!visible));
+  $("#btnVerClave").setAttribute("aria-label", visible ? "Mostrar contraseña" : "Ocultar contraseña");
+  $("#icoOjo").innerHTML = visible
+    ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+    : '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M1 1l22 22"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>';
+});
+
+// Enviar formulario de acceso (acción login)
+$("#formAcceso").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  if (estado.ocupado) return;
+  const usuario = $("#usuario").value.trim();
+  const contrasena = $("#contrasena").value;
+  if (!usuario || !contrasena) {
+    mostrarAcceso("Ingrese usuario y contraseña.", "error");
+    $("#usuario").value = usuario;
+    return;
+  }
+  const btn = $("#btnEntrar");
+  estado.ocupado = true;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="girando"></span> Verificando…';
+  try {
+    const r = await api({ accion: "login", usuario, contrasena });
+    tokenEnMemoria = r.token;
+    sesion.guardar(CLAVE_TOKEN, r.token);
+    sesion.guardar(CLAVE_NOMBRE, r.nombre || usuario);
+    $("#formAcceso").reset();
+    $("#avisoAcceso").hidden = true;
+    mostrarPanel();
+    toast("Bienvenida/o, " + (r.nombre || usuario) + ".", "exito");
+  } catch (err) {
+    const caja = $("#avisoAcceso");
+    caja.textContent = err.message;
+    caja.className = "aviso aviso-error";
+    caja.hidden = false;
+    $("#contrasena").value = "";
+    $("#contrasena").focus();
+  } finally {
+    estado.ocupado = false;
+    btn.disabled = false;
+    btn.textContent = "Entrar";
+  }
+});
+
+// Cerrar sesión (acción logout)
+$("#btnSalir").addEventListener("click", async () => {
+  const btn = $("#btnSalir");
+  btn.disabled = true;
+  try {
+    await api({ accion: "logout", token: obtenerToken() });
+  } catch (e) {
+    // Aunque el servidor falle (o la sesión ya hubiera vencido), se cierra localmente
+  }
+  btn.disabled = false;
+  cerrarSesionLocal("Sesión cerrada correctamente.");
+});
+
+/* =====================================================================
+   LISTADO DE PRODUCTOS (acción listar)
+   ===================================================================== */
+async function cargarProductos() {
+  const cont = $("#listado");
+  cont.setAttribute("aria-busy", "true");
+  if (!estado.productos.length) {
+    cont.innerHTML = '<div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div>';
+  }
+  try {
+    const r = await llamar({ accion: "listar" });
+    estado.productos = (r.productos || []).map((p) => ({
+      id: String(p.id ?? "").trim(),
+      nombre: String(p.nombre ?? ""),
+      categoria: String(p.categoria ?? ""),
+      descripcion: String(p.descripcion ?? ""),
+      precio: Number(p.precio) || 0,
+      existencias: Number(p.existencias) || 0,
+      fotoId: String(p.fotoId ?? "").trim(),
+      destacado: !!p.destacado,
+      activo: !!p.activo
+    }));
+    dibujar();
+  } catch (err) {
+    if (err instanceof ErrorSesion) return;
+    cont.innerHTML = '<div class="estado" style="grid-column:1/-1"><b>No se pudo cargar el inventario</b>' + esc(err.message) +
+      '<br><br><button class="btn btn-secundario btn-peq" type="button" onclick="cargarProductos()">Reintentar</button></div>';
+    toast(err.message, "error");
+  } finally {
+    cont.setAttribute("aria-busy", "false");
+  }
+}
+
+// ¿El producto cumple el filtro elegido?
+function cumpleFiltro(p, filtro) {
+  switch (filtro) {
+    case "activos": return p.activo;
+    case "ocultos": return !p.activo;
+    case "agotados": return p.existencias <= 0;
+    case "pocas": return p.existencias > 0 && p.existencias <= POCAS_UNIDADES;
+    default: return true;
+  }
+}
+
+// Normaliza texto para buscar sin importar tildes ni mayúsculas
+function normal(t) { return String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+
+function dibujar() {
+  const ps = estado.productos;
+
+  // Resumen superior
+  $("#kTotal").textContent = ps.length;
+  $("#kActivos").textContent = ps.filter((p) => p.activo).length;
+  $("#kAgotados").textContent = ps.filter((p) => p.existencias <= 0).length;
+  $("#kValor").textContent = lempiras(ps.reduce((s, p) => s + p.precio * Math.max(p.existencias, 0), 0));
+
+  // Contadores en los filtros
+  ["todos", "activos", "ocultos", "agotados", "pocas"].forEach((f) => {
+    const n = ps.filter((p) => cumpleFiltro(p, f)).length;
+    $('[data-n="' + f + '"]').textContent = "(" + n + ")";
+  });
+
+  // Filtro + búsqueda
+  const q = normal(estado.texto.trim());
+  const visibles = ps.filter((p) => cumpleFiltro(p, estado.filtro) &&
+    (!q || normal(p.nombre + " " + p.id + " " + p.categoria).includes(q)));
+
+  const cont = $("#listado");
+  if (!ps.length) {
+    cont.innerHTML = '<div class="estado" style="grid-column:1/-1"><b>Aún no hay productos</b>Use «Agregar producto» para crear el primero.</div>';
+    return;
+  }
+  if (!visibles.length) {
+    cont.innerHTML = '<div class="estado" style="grid-column:1/-1"><b>Sin resultados</b>Ningún producto coincide con la búsqueda o el filtro.</div>';
+    return;
+  }
+  cont.innerHTML = visibles.map(tarjeta).join("");
+}
+
+// HTML de una tarjeta de producto
+function tarjeta(p) {
+  const agotado = p.existencias <= 0;
+  const pocas = !agotado && p.existencias <= POCAS_UNIDADES;
+  const inicial = esc((p.nombre.trim()[0] || "?").toUpperCase());
+  const img = p.fotoId
+    ? '<img src="' + esc(urlImagen(p.fotoId)) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-inicial="' + inicial + '" onerror="sinFoto(this)">'
+    : '<div class="inicial">' + inicial + '</div>';
+
+  return '<article class="producto' + (agotado ? " agotado" : "") + (p.activo ? "" : " oculto") + '" data-id="' + esc(p.id) + '">' +
+    '<div class="producto-cuerpo">' +
+      '<div class="miniatura">' + img + (agotado ? '<span class="sello">AGOTADO</span>' : "") + '</div>' +
+      '<div class="datos">' +
+        '<div class="id">' + esc(p.id) + '</div>' +
+        '<h3>' + esc(p.nombre) + '</h3>' +
+        '<div class="cat">' + esc(p.categoria || "Sin categoría") + '</div>' +
+        '<div class="precio">' + lempiras(p.precio) + '</div>' +
+        '<div class="etiquetas">' +
+          (p.activo ? '<span class="etq etq-activo">Activo</span>' : '<span class="etq etq-oculto">Oculto</span>') +
+          (p.destacado ? '<span class="etq etq-destacado">★ Destacado</span>' : "") +
+          (agotado ? '<span class="etq etq-agotado">Agotado</span>' : "") +
+          (pocas ? '<span class="etq etq-pocas">Últimas unidades</span>' : "") +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="stock">' +
+      '<span class="cant' + (agotado ? " cero" : "") + '">Existencias: <b>' + p.existencias + '</b></span>' +
+      '<span class="botones">' +
+        '<button class="btn btn-verde btn-peq" type="button" data-accion="venta"' + (agotado ? " disabled" : "") + '>Registrar venta</button>' +
+        '<button class="btn btn-claro btn-peq" type="button" data-accion="reponer">Reponer</button>' +
+      '</span>' +
+    '</div>' +
+    '<div class="producto-acciones">' +
+      '<button class="btn btn-secundario btn-peq" type="button" data-accion="editar">Editar</button>' +
+      '<button class="btn btn-claro btn-peq" type="button" data-accion="visibilidad">' + (p.activo ? "Ocultar" : "Mostrar") + '</button>' +
+      '<button class="btn btn-claro btn-peq" type="button" data-accion="eliminar" style="color:var(--rojo)">Eliminar</button>' +
+    '</div>' +
+  '</article>';
+}
+
+// Si la foto no carga, se muestra la inicial del nombre
+function sinFoto(img) {
+  const d = document.createElement("div");
+  d.className = "inicial";
+  d.textContent = img.dataset.inicial || "?";
+  img.replaceWith(d);
+}
+
+// Un solo "escuchador" para todos los botones de las tarjetas
+$("#listado").addEventListener("click", (ev) => {
+  const btn = ev.target.closest("button[data-accion]");
+  if (!btn) return;
+  const id = btn.closest("[data-id]").dataset.id;
+  const p = estado.productos.find((x) => x.id === id);
+  if (!p) return;
+  switch (btn.dataset.accion) {
+    case "editar": abrirFormulario(p); break;
+    case "venta": abrirStock(p, "venta"); break;
+    case "reponer": abrirStock(p, "reponer"); break;
+    case "visibilidad": cambiarVisibilidad(p, !p.activo, btn); break;
+    case "eliminar": abrirEliminar(p); break;
+  }
+});
+
+// Búsqueda y filtros
+$("#buscar").addEventListener("input", (ev) => { estado.texto = ev.target.value; dibujar(); });
+$("#filtros").addEventListener("click", (ev) => {
+  const chip = ev.target.closest(".chip");
+  if (!chip) return;
+  estado.filtro = chip.dataset.filtro;
+  $$("#filtros .chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+  dibujar();
+});
+$("#btnRecargar").addEventListener("click", cargarProductos);
+
+/* =====================================================================
+   VENTANAS MODALES: abrir / cerrar
+   ===================================================================== */
+let ultimoFoco = null;
+function abrirModal(id) {
+  ultimoFoco = document.activeElement;
+  const m = document.getElementById(id);
+  m.hidden = false;
+  document.body.style.overflow = "hidden";
+  setTimeout(() => { const f = m.querySelector("input:not([type=file]):not([type=checkbox]), button[type=submit], .modal-pie [data-cerrar]"); if (f) f.focus(); }, 60);
+}
+function cerrarModal(id) {
+  if (estado.ocupado) return; // no cerrar mientras se guarda
+  document.getElementById(id).hidden = true;
+  if (!$$(".modal-fondo").some((m) => !m.hidden)) document.body.style.overflow = "";
+  if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+}
+function cerrarTodasLasModales() {
+  $$(".modal-fondo").forEach((m) => (m.hidden = true));
+  document.body.style.overflow = "";
+}
+// Botones con data-cerrar, clic en el fondo y tecla Escape
+$$(".modal-fondo").forEach((fondo) => {
+  fondo.addEventListener("click", (ev) => {
+    if (ev.target === fondo || ev.target.closest("[data-cerrar]")) cerrarModal(fondo.id);
+  });
+});
+document.addEventListener("keydown", (ev) => {
+  if (ev.key !== "Escape") return;
+  const abierta = $$(".modal-fondo").reverse().find((m) => !m.hidden);
+  if (abierta) cerrarModal(abierta.id);
+});
+
+/* =====================================================================
+   AGREGAR Y EDITAR PRODUCTO (acciones crear y editar)
+   ===================================================================== */
+const NUEVA_CAT = "__nueva__";
+
+// Llena la lista de categorías con las existentes + "Escribir una nueva…"
+function llenarCategorias(seleccionada) {
+  const cats = Array.from(new Set(estado.productos.map((p) => p.categoria.trim()).filter(Boolean)))
+    .sort((a, b) => a.localeCompare(b, "es"));
+  const sel = $("#pCategoria");
+  sel.innerHTML = '<option value="">— Sin categoría —</option>' +
+    cats.map((c) => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join("") +
+    '<option value="' + NUEVA_CAT + '">➕ Escribir una nueva…</option>';
+  sel.value = seleccionada && cats.includes(seleccionada) ? seleccionada : "";
+  $("#pCategoriaNueva").hidden = true;
+  $("#pCategoriaNueva").value = "";
+}
+$("#pCategoria").addEventListener("change", (ev) => {
+  const nueva = ev.target.value === NUEVA_CAT;
+  $("#pCategoriaNueva").hidden = !nueva;
+  if (nueva) $("#pCategoriaNueva").focus();
+});
+
+function limpiarErrores() {
+  $$("#formProducto .campo").forEach((c) => c.classList.remove("con-error"));
+  $$("#formProducto .msj-error").forEach((e) => { e.hidden = true; e.textContent = ""; });
+}
+function marcarError(idCampo, mensaje) {
+  const c = document.getElementById(idCampo);
+  c.classList.add("con-error");
+  const e = c.querySelector(".msj-error");
+  e.textContent = mensaje;
+  e.hidden = false;
+}
+
+// Abre el formulario: sin producto = crear; con producto = editar
+function abrirFormulario(p) {
+  const editar = !!p;
+  estado.editandoId = editar ? p.id : null;
+  estado.foto = null;
+  limpiarErrores();
+  $("#formProducto").reset();
+  $("#tituloModalProducto").textContent = editar ? "Editar producto " + p.id : "Agregar producto";
+  $("#fotoObligatoria").hidden = editar;
+  $("#fotoAyuda").textContent = editar
+    ? "Opcional: si no elige una nueva foto, se conserva la actual."
+    : "Obligatoria. Se reduce a 1200 px y se convierte a JPEG antes de enviarla.";
+  llenarCategorias(editar ? p.categoria : "");
+  $("#pNombre").value = editar ? p.nombre : "";
+  $("#pDescripcion").value = editar ? p.descripcion : "";
+  $("#pPrecio").value = editar ? p.precio : "";
+  $("#pExistencias").value = editar ? p.existencias : "";
+  $("#pDestacado").checked = editar ? p.destacado : false;
+  $("#pActivo").checked = editar ? p.activo : true;
+  $("#fotoPrevia").innerHTML = editar && p.fotoId
+    ? '<img src="' + esc(urlImagen(p.fotoId)) + '" alt="Foto actual" referrerpolicy="no-referrer">'
+    : "Sin foto";
+  abrirModal("modalProducto");
+}
+$("#btnAgregar").addEventListener("click", () => abrirFormulario(null));
+$("#btnAgregarFab").addEventListener("click", () => abrirFormulario(null));
+
+/* ---------- Foto: reducir con canvas y convertir a JPEG base64 ---------- */
+function cargarImagen(archivo) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(archivo);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("No se pudo leer la imagen. Pruebe con una foto JPG o PNG.")); };
+    img.src = url;
+  });
+}
+
+async function prepararFoto(archivo) {
+  if (!archivo.type.startsWith("image/")) throw new Error("El archivo elegido no es una imagen.");
+  const img = await cargarImagen(archivo);
+  const escala = Math.min(1, MAX_LADO_FOTO / Math.max(img.naturalWidth, img.naturalHeight));
+  const ancho = Math.max(1, Math.round(img.naturalWidth * escala));
+  const alto = Math.max(1, Math.round(img.naturalHeight * escala));
+
+  const canvas = document.createElement("canvas");
+  canvas.width = ancho;
+  canvas.height = alto;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#FFFFFF";            // fondo blanco (los PNG transparentes no quedan negros)
+  ctx.fillRect(0, 0, ancho, alto);
+  ctx.drawImage(img, 0, 0, ancho, alto);
+
+  const dataUrl = canvas.toDataURL("image/jpeg", CALIDAD_JPEG);
+  const base64 = dataUrl.slice(dataUrl.indexOf(",") + 1);   // sin el prefijo "data:...;base64,"
+  if (!base64) throw new Error("No se pudo procesar la imagen.");
+
+  const nombreBase = (archivo.name || "foto").replace(/\.[^.]+$/, "").replace(/[^\w\-áéíóúñÁÉÍÓÚÑ ]/g, "_").slice(0, 60) || "foto";
+  return { base64, mimeType: "image/jpeg", nombreArchivo: nombreBase + ".jpg", vistaPrevia: dataUrl };
+}
+
+async function alElegirFoto(ev) {
+  const archivo = ev.target.files && ev.target.files[0];
+  ev.target.value = "";                 // permite volver a elegir la misma foto
+  if (!archivo) return;
+  const err = $("#errFoto");
+  err.hidden = true;
+  $("#fotoPrevia").textContent = "Procesando…";
+  try {
+    const f = await prepararFoto(archivo);
+    estado.foto = { base64: f.base64, mimeType: f.mimeType, nombreArchivo: f.nombreArchivo };
+    $("#fotoPrevia").innerHTML = '<img src="' + f.vistaPrevia + '" alt="Vista previa de la foto">';
+  } catch (e) {
+    estado.foto = null;
+    $("#fotoPrevia").textContent = "Sin foto";
+    err.textContent = e.message;
+    err.hidden = false;
+  }
+}
+$("#fotoCamara").addEventListener("change", alElegirFoto);
+$("#fotoGaleria").addEventListener("change", alElegirFoto);
+
+/* ---------- Validación y envío ---------- */
+function leerFormulario() {
+  limpiarErrores();
+  let valido = true;
+
+  const nombre = $("#pNombre").value.trim();
+  if (!nombre) { marcarError("cNombre", "El nombre es obligatorio."); valido = false; }
+
+  const precioTxt = $("#pPrecio").value.trim().replace(",", ".");
+  const precio = Number(precioTxt);
+  if (!precioTxt || !isFinite(precio) || precio <= 0) { marcarError("cPrecio", "Ingrese un precio mayor que 0."); valido = false; }
+
+  const existTxt = $("#pExistencias").value.trim();
+  const existencias = Number(existTxt);
+  if (!existTxt || !Number.isInteger(existencias) || existencias < 0) { marcarError("cExistencias", "Ingrese un número entero igual o mayor que 0."); valido = false; }
+
+  let categoria = $("#pCategoria").value;
+  if (categoria === NUEVA_CAT) categoria = $("#pCategoriaNueva").value.trim();
+
+  // Foto obligatoria solo al crear
+  if (!estado.editandoId && !estado.foto) {
+    const e = $("#errFoto");
+    e.textContent = "La foto es obligatoria para crear un producto.";
+    e.hidden = false;
+    valido = false;
+  }
+
+  if (!valido) return null;
+  return {
+    nombre,
+    categoria,
+    descripcion: $("#pDescripcion").value.trim(),
+    precio: Math.round(precio * 100) / 100,
+    existencias,
+    destacado: $("#pDestacado").checked,   // siempre se envían como booleanos
+    activo: $("#pActivo").checked
+  };
+}
+
+$("#formProducto").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  if (estado.ocupado) return;              // evita doble envío
+  const producto = leerFormulario();
+  if (!producto) {
+    const primero = $("#formProducto .con-error input, #errFoto:not([hidden])");
+    if (primero) primero.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  // Cuerpo EXACTO que espera Codigo.gs
+  //   crear:  {accion, token, producto, foto:{base64,mimeType,nombreArchivo}}
+  //   editar: {accion, token, id, producto, foto?}
+  const cuerpo = estado.editandoId
+    ? { accion: "editar", id: estado.editandoId, producto }
+    : { accion: "crear", producto };
+  if (estado.foto) cuerpo.foto = estado.foto;
+
+  const btn = $("#btnGuardar");
+  estado.ocupado = true;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="girando"></span> Guardando…';
+  $$("#modalProducto [data-cerrar]").forEach((b) => (b.disabled = true));
+  try {
+    const r = await llamar(cuerpo);
+    const nombre = (r.producto && r.producto.nombre) || producto.nombre;
+    const id = (r.producto && r.producto.id) || estado.editandoId || "";
+    toast(estado.editandoId
+      ? "Producto «" + nombre + "» actualizado."
+      : "Producto «" + nombre + "» creado con el ID " + id + ".", "exito");
+    estado.ocupado = false;
+    cerrarModal("modalProducto");
+    cargarProductos();                     // recargar el listado tras cada cambio
+  } catch (err) {
+    if (!(err instanceof ErrorSesion)) toast(err.message, "error");
+  } finally {
+    estado.ocupado = false;
+    btn.disabled = false;
+    btn.textContent = "Guardar";
+    $$("#modalProducto [data-cerrar]").forEach((b) => (b.disabled = false));
+  }
+});
+
+/* =====================================================================
+   OCULTAR / MOSTRAR (acción editar con activo = No / Sí)
+   Se reenvían los demás datos tal como están para no perder nada.
+   ===================================================================== */
+async function cambiarVisibilidad(p, activo, btn) {
+  if (estado.ocupado) return;
+  estado.ocupado = true;
+  if (btn) { btn.disabled = true; btn.textContent = "Guardando…"; }
+  try {
+    await llamar({
+      accion: "editar",
+      id: p.id,
+      producto: {
+        nombre: p.nombre, categoria: p.categoria, descripcion: p.descripcion,
+        precio: p.precio, existencias: p.existencias,
+        destacado: p.destacado, activo: activo
+      }
+    });
+    toast("«" + p.nombre + "» ahora está " + (activo ? "visible" : "oculto") + " en la tienda.", "exito");
+    return true;
+  } catch (err) {
+    if (!(err instanceof ErrorSesion)) toast(err.message, "error");
+    return false;
+  } finally {
+    estado.ocupado = false;
+    cargarProductos();
+  }
+}
+
+/* =====================================================================
+   REGISTRAR VENTA / REPONER (acción ajustarExistencias)
+   Venta → cantidad negativa; Reponer → cantidad positiva.
+   ===================================================================== */
+function abrirStock(p, modo) {
+  estado.stock = { producto: p, modo };
+  $("#tituloStock").textContent = modo === "venta" ? "Registrar venta" : "Reponer unidades";
+  $("#stockProducto").innerHTML = "<b>" + esc(p.nombre) + "</b><br>Existencias actuales: <b>" + p.existencias + "</b>";
+  $("#stockCantidad").value = 1;
+  $("#btnStock").className = "btn " + (modo === "venta" ? "btn-verde" : "btn-primario");
+  $("#btnStock").textContent = modo === "venta" ? "Descontar" : "Sumar";
+  validarStock();
+  abrirModal("modalStock");
+  setTimeout(() => $("#stockCantidad").select(), 80);
+}
+
+// Revisa la cantidad y muestra cómo quedarán las existencias
+function validarStock() {
+  const { producto, modo } = estado.stock;
+  const n = Number($("#stockCantidad").value);
+  const err = $("#stockError");
+  let mensaje = "";
+  if (!Number.isInteger(n) || n < 1) mensaje = "La cantidad debe ser un número entero mayor que 0.";
+  else if (modo === "venta" && n > producto.existencias) mensaje = "No puede vender " + n + ": solo hay " + producto.existencias + " unidad(es).";
+  err.textContent = mensaje;
+  err.hidden = !mensaje;
+  $("#btnStock").disabled = !!mensaje;
+  $("#stockResultado").textContent = mensaje ? "" :
+    "Quedarán " + (modo === "venta" ? producto.existencias - n : producto.existencias + n) + " unidad(es).";
+  return !mensaje;
+}
+$("#stockCantidad").addEventListener("input", validarStock);
+$("#stockMenos").addEventListener("click", () => { const c = $("#stockCantidad"); c.value = Math.max(1, (parseInt(c.value, 10) || 1) - 1); validarStock(); });
+$("#stockMas").addEventListener("click", () => { const c = $("#stockCantidad"); c.value = (parseInt(c.value, 10) || 0) + 1; validarStock(); });
+
+$("#formStock").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  if (estado.ocupado || !validarStock()) return;
+  const { producto, modo } = estado.stock;
+  const n = Number($("#stockCantidad").value);
+  const btn = $("#btnStock");
+  const textoOriginal = btn.textContent;
+  estado.ocupado = true;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="girando"></span> Guardando…';
+  try {
+    const r = await llamar({ accion: "ajustarExistencias", id: producto.id, cantidad: modo === "venta" ? -n : n });
+    const quedan = Number(r.existencias);
+    toast(modo === "venta"
+      ? "Venta registrada: " + n + " × «" + producto.nombre + "». Quedan " + quedan + "." + (quedan === 0 ? " Producto AGOTADO." : "")
+      : "Se sumaron " + n + " unidad(es) a «" + producto.nombre + "». Ahora hay " + quedan + ".", "exito");
+    estado.ocupado = false;
+    cerrarModal("modalStock");
+    cargarProductos();
+  } catch (err) {
+    if (!(err instanceof ErrorSesion)) toast(err.message, "error");
+  } finally {
+    estado.ocupado = false;
+    btn.disabled = false;
+    btn.textContent = textoOriginal;
+  }
+});
+
+/* =====================================================================
+   ELIMINAR (acción eliminar) con ventana de confirmación propia
+   ===================================================================== */
+function abrirEliminar(p) {
+  estado.eliminar = p;
+  $("#nombreEliminar").textContent = p.nombre + " (" + p.id + ")";
+  // Si ya está oculto, no tiene sentido sugerir ocultarlo
+  $("#btnOcultarEnLugar").hidden = !p.activo;
+  $("#sugerenciaOcultar").hidden = !p.activo;
+  abrirModal("modalEliminar");
+}
+
+$("#btnConfirmarEliminar").addEventListener("click", async () => {
+  if (estado.ocupado || !estado.eliminar) return;
+  const p = estado.eliminar;
+  const btn = $("#btnConfirmarEliminar");
+  estado.ocupado = true;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="girando"></span> Eliminando…';
+  try {
+    await llamar({ accion: "eliminar", id: p.id });
+    toast("Producto «" + p.nombre + "» eliminado.", "exito");
+    estado.ocupado = false;
+    cerrarModal("modalEliminar");
+    cargarProductos();
+  } catch (err) {
+    if (!(err instanceof ErrorSesion)) toast(err.message, "error");
+  } finally {
+    estado.ocupado = false;
+    btn.disabled = false;
+    btn.textContent = "Eliminar";
+  }
+});
+
+$("#btnOcultarEnLugar").addEventListener("click", async () => {
+  if (estado.ocupado || !estado.eliminar) return;
+  const p = estado.eliminar;
+  cerrarModal("modalEliminar");
+  await cambiarVisibilidad(p, false, null);
+});
+
+/* =====================================================================
+   ARRANQUE: si ya hay token en esta pestaña, entrar directo al panel.
+   (Si venció, la primera llamada lo detecta y vuelve al acceso.)
+   ===================================================================== */
+if (obtenerToken()) {
+  mostrarPanel();
+} else {
+  mostrarAcceso();
+}
+</script>
+</body>
+</html>
